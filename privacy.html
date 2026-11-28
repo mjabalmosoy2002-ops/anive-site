@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="ANIVE — عالم الأنمي. تطبيق أندرويد لمشاهدة الأنمي مترجماً إلى العربية مع غرف مشاهدة جماعية ومحادثات ومجتمع." />
+    <link rel="icon" href="data:," />
+    <title>ANIVE — عالم الأنمي</title>
+    <style>
+      :root {
+        --bg: #050508;
+        --card: #0d0d14;
+        --border: #22222f;
+        --text: #eceef4;
+        --muted: #a7abba;
+        --faint: #7c8091;
+        --accent: #c9ccd6;
+        --silver-1: #f4f5f8;
+        --silver-2: #c3c7d1;
+        --silver-3: #878d9c;
+        --silver-4: #e6e8ee;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+        line-height: 1.9;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--silver-4); }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 0 20px 64px;
+      }
+
+      /* ---------- Top bar ---------- */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(5, 5, 8, 0.88);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+      .topbar-inner {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: 3px;
+        line-height: 1;
+        text-decoration: none;
+        background: linear-gradient(180deg, var(--silver-1) 0%, var(--silver-2) 38%, var(--silver-3) 55%, var(--silver-4) 78%, #ffffff 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+      }
+      nav.main-nav {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      nav.main-nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 6px 14px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      }
+      nav.main-nav a:hover { color: var(--text); }
+      nav.main-nav a.active {
+        color: var(--text);
+        border-color: var(--border);
+        background: var(--card);
+      }
+
+      /* ---------- Sections ---------- */
+      section.page { display: none; }
+      section.page.visible { display: block; animation: fadeIn 0.25s ease; }
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        section.page.visible { animation: none; }
+        html { scroll-behavior: auto; }
+      }
+
+      /* ---------- Hero (home) ---------- */
+      .hero {
+        text-align: center;
+        padding: 72px 0 40px;
+      }
+      .hero .logo-big {
+        font-size: clamp(64px, 16vw, 110px);
+        font-weight: 900;
+        letter-spacing: 8px;
+        line-height: 1.05;
+        margin: 0;
+        background: linear-gradient(180deg, #ffffff 0%, var(--silver-1) 30%, var(--silver-2) 48%, var(--silver-3) 58%, var(--silver-4) 76%, #ffffff 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        text-shadow: none;
+      }
+      .hero .tagline {
+        margin: 14px 0 0;
+        font-size: clamp(19px, 4.5vw, 24px);
+        font-weight: 700;
+        color: var(--text);
+      }
+      .hero .tagline .en {
+        direction: ltr;
+        unicode-bidi: embed;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .hero .intro {
+        max-width: 640px;
+        margin: 22px auto 0;
+        color: var(--muted);
+        font-size: 17px;
+      }
+
+      /* ---------- Cards ---------- */
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px 28px 24px;
+        margin-top: 24px;
+      }
+      .card h2 {
+        margin: 0 0 16px;
+        font-size: 21px;
+        font-weight: 800;
+        color: var(--text);
+      }
+      .features {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 28px;
+      }
+      .features li {
+        position: relative;
+        padding-inline-start: 26px;
+        color: var(--muted);
+        font-size: 16px;
+      }
+      .features li::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 2px;
+        top: 12px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: linear-gradient(180deg, var(--silver-1), var(--silver-3));
+      }
+      .features li strong { color: var(--text); font-weight: 700; }
+      @media (max-width: 640px) {
+        .features { grid-template-columns: 1fr; }
+        .card { padding: 22px 20px 18px; }
+      }
+
+      .contact-rows { display: grid; gap: 12px; }
+      .contact-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        padding: 14px 16px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.015);
+      }
+      .contact-row .label { color: var(--faint); font-size: 14px; font-weight: 600; }
+      .contact-row .value { font-weight: 700; direction: ltr; unicode-bidi: embed; }
+      .contact-row a.value { text-decoration: none; }
+      .contact-row a.value:hover { text-decoration: underline; }
+      .btn-join {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 10px 26px;
+        margin-top: 18px;
+        border-radius: 12px;
+        border: 1px solid #3a3a4c;
+        background: linear-gradient(180deg, #26262f, #14141c);
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: border-color 0.15s ease, transform 0.15s ease;
+      }
+      .btn-join:hover { border-color: #565670; transform: translateY(-1px); }
+
+      /* ---------- Legal pages ---------- */
+      .legal-head { padding: 48px 0 4px; }
+      .legal-head h1 {
+        margin: 0;
+        font-size: clamp(30px, 7vw, 40px);
+        font-weight: 800;
+      }
+      .legal-head .updated {
+        margin: 8px 0 0;
+        color: var(--faint);
+        font-size: 15px;
+      }
+      .legal-card h3 {
+        margin: 26px 0 8px;
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--text);
+      }
+      .legal-card h3:first-child { margin-top: 0; }
+      .legal-card p, .legal-card li { color: var(--muted); font-size: 16px; }
+      .legal-card p { margin: 0 0 10px; }
+      .legal-card ul { margin: 0 0 10px; padding-inline-start: 22px; }
+      .legal-card li { margin-bottom: 6px; }
+      .legal-card a { text-decoration: none; }
+      .legal-card a:hover { text-decoration: underline; }
+      .ltr { direction: ltr; unicode-bidi: embed; }
+
+      /* ---------- Footer ---------- */
+      footer {
+        margin-top: 48px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        color: var(--faint);
+        font-size: 14px;
+      }
+      footer .links { display: flex; gap: 20px; flex-wrap: wrap; }
+      footer a {
+        color: var(--muted);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+      }
+      footer a:hover { color: var(--text); text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="index.html" data-nav="home" aria-label="ANIVE — الرئيسية">ANIVE</a>
+        <nav class="main-nav" aria-label="التنقل الرئيسي">
+          <a href="index.html" data-nav="home">الرئيسية</a>
+          <a href="privacy.html" data-nav="privacy">سياسة الخصوصية</a>
+          <a href="terms.html" data-nav="terms">شروط الاستخدام</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <!-- ================= الرئيسية ================= -->
+      <section class="page" id="page-home" aria-label="الرئيسية">
+        <div class="hero">
+          <h1 class="logo-big" dir="ltr">ANIVE</h1>
+          <p class="tagline">عالم الأنمي — <span class="en">Anime. Anytime. Anywhere.</span></p>
+          <p class="intro">
+            تطبيق أندرويد لمشاهدة الأنمي مترجماً إلى العربية، يجمع بين المشاهدة والمجتمع في مكان واحد:
+            مكتبة أنمي بترجمة عربية، غرف مشاهدة جماعية متزامنة، محادثات خاصة وكروبات، تعليقات على الحلقات،
+            وجدول أسبوعي للحلقات الجديدة.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>أبرز الميزات</h2>
+          <ul class="features">
+            <li><strong>مشاهدة بترجمة عربية</strong> مع استئناف المشاهدة من حيث توقفت.</li>
+            <li><strong>غرف مشاهدة جماعية</strong> متزامنة مع دردشة وتفاعلات مباشرة.</li>
+            <li><strong>مفضلات وسجل مشاهدة</strong> محفوظة على حسابك وتتزامن معك أينما دخلت.</li>
+            <li><strong>محادثات وكروبات</strong> مع استفتاءات ورسائل صوتية.</li>
+            <li><strong>تنزيل الحلقات</strong> ومشاهدتها دون اتصال بالإنترنت.</li>
+            <li><strong>جدول أسبوعي</strong> لمواعيد الحلقات الجديدة.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>تواصل معنا</h2>
+          <div class="contact-rows">
+            <div class="contact-row">
+              <span class="label">قناة تيليغرام</span>
+              <a class="value" href="https://t.me/TheANI_App" target="_blank" rel="noopener">t.me/TheANI_App</a>
+            </div>
+            <div class="contact-row">
+              <span class="label">البريد الإلكتروني</span>
+              <a class="value" href="mailto:mjabalmosoy2002@gmail.com">mjabalmosoy2002@gmail.com</a>
+            </div>
+          </div>
+          <a class="btn-join" href="https://t.me/TheANI_App" target="_blank" rel="noopener">انضم إلى قناة تيليغرام</a>
+        </div>
+      </section>
+
+      <!-- ================= سياسة الخصوصية ================= -->
+      <section class="page" id="page-privacy" aria-label="سياسة الخصوصية">
+        <div class="legal-head">
+          <h1>سياسة الخصوصية</h1>
+          <p class="updated">آخر تحديث: 28 نوفمبر 2026</p>
+        </div>
+
+        <div class="card legal-card">
+          <h3>1) البيانات التي نجمعها</h3>
+          <ul>
+            <li><strong>بيانات الحساب:</strong> البريد الإلكتروني، اسم العرض، اسم المستخدم، صورة البروفايل والغلاف، والنبذة — عند التسجيل بالبريد الإلكتروني أو عبر Google.</li>
+            <li><strong>بيانات الاستخدام:</strong> المفضلات، سجل المشاهدة وتقدم الحلقات، التعليقات، والرسائل النصية والصوتية في المحادثات الخاصة والكروبات وغرف المشاهدة.</li>
+            <li><strong>بيانات تقنية محدودة:</strong> نوع الجهاز وإصدار التطبيق، بالقدر اللازم لتشغيل الخدمة وتحسينها.</li>
+          </ul>
+
+          <h3>2) كيف نستخدم البيانات</h3>
+          <ul>
+            <li>تشغيل حسابك ومزامنة المفضلات وسجل المشاهدة والبروفايل بين أجهزتك.</li>
+            <li>توفير ميزات المجتمع: المحادثات، الكروبات، التعليقات، وغرف المشاهدة الجماعية.</li>
+            <li>تحسين التطبيق ومنع إساءة الاستخدام والحفاظ على أمان الخدمة.</li>
+            <li>لا نبيع بياناتك لأي طرف ثالث، ولا نستخدمها في إعلانات مستهدفة.</li>
+          </ul>
+
+          <h3>3) حفظ البيانات وأمانها</h3>
+          <p>
+            تُحفظ بيانات الحساب والمجتمع لدى خدمة Supabase، وتُحفظ ملفات الترجمة على GitHub.
+            جميع الاتصالات بين التطبيق والخوادم مشفرة عبر HTTPS.
+          </p>
+
+          <h3>4) الدخول عبر Google</h3>
+          <p>
+            عند اختيارك الدخول عبر Google، نستلم اسمك وبريدك الإلكتروني وصورتك من حساب Google،
+            ونستخدمها لغرض إنشاء حسابك وتسجيل دخولك فقط، ولا نطّلع على أي بيانات أخرى من حسابك.
+          </p>
+
+          <h3>5) المحتوى الذي تنشئه</h3>
+          <p>
+            الرسائل والتعليقات والمحتوى الذي تنشره داخل التطبيق يكون مرئياً للمستخدمين المعنيين
+            (أطراف المحادثة، أعضاء الكروب أو الغرفة، وقرّاء التعليقات)، وأنت مسؤول عن هذا المحتوى.
+          </p>
+
+          <h3>6) حقوقك</h3>
+          <ul>
+            <li>يمكنك تعديل بيانات بروفايلك في أي وقت من داخل التطبيق.</li>
+            <li>يمكنك طلب حذف حسابك وبياناتك نهائياً عبر مراسلتنا على البريد الإلكتروني أدناه.</li>
+            <li>يمكنك حظر أي مستخدم والتبليغ عن المحتوى المخالف من داخل التطبيق.</li>
+          </ul>
+
+          <h3>7) الأطفال</h3>
+          <p>التطبيق غير موجَّه للأطفال دون سن 13 عاماً، ولا نجمع بياناتهم عن قصد.</p>
+
+          <h3>8) تحديثات هذه السياسة</h3>
+          <p>قد نحدّث سياسة الخصوصية من وقت لآخر، وسيتم إعلان أي تحديث في هذه الصفحة مع تاريخ جديد.</p>
+
+          <h3>9) التواصل</h3>
+          <p>
+            لأي استفسار حول الخصوصية: البريد الإلكتروني
+            <a class="ltr" href="mailto:mjabalmosoy2002@gmail.com">mjabalmosoy2002@gmail.com</a>
+            — أو عبر تيليغرام
+            <a class="ltr" href="https://t.me/TheANI_App" target="_blank" rel="noopener">t.me/TheANI_App</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= شروط الاستخدام ================= -->
+      <section class="page" id="page-terms" aria-label="شروط الاستخدام">
+        <div class="legal-head">
+          <h1>شروط الاستخدام</h1>
+          <p class="updated">آخر تحديث: 28 نوفمبر 2026</p>
+        </div>
+
+        <div class="card legal-card">
+          <h3>1) الحساب</h3>
+          <ul>
+            <li>أنت مسؤول عن الحفاظ على سرية بيانات دخولك وعن كل نشاط يتم عبر حسابك.</li>
+            <li>يجب أن تكون المعلومات التي تقدمها عند التسجيل صحيحة وحديثة.</li>
+            <li>يحق لإدارة التطبيق تعليق أو حذف أي حساب يخالف هذه الشروط.</li>
+          </ul>
+
+          <h3>2) الاستخدام المقبول</h3>
+          <p>يُمنع عند استخدام التطبيق:</p>
+          <ul>
+            <li>نشر محتوى مسيء أو مهدِّد أو غير قانوني.</li>
+            <li>مضايقة المستخدمين الآخرين أو إرسال الرسائل المزعجة (السبام) أو انتحال شخصية أي شخص.</li>
+            <li>محاولة اختراق التطبيق أو تعطيله أو الوصول غير المصرح إلى بياناته.</li>
+            <li>أي استخدام تجاري غير مصرح به.</li>
+          </ul>
+
+          <h3>3) المحتوى الذي تنشره</h3>
+          <p>
+            يبقى المحتوى الذي تنشره ملكاً لك، وتمنح التطبيق ترخيصاً محدوداً لعرضه داخل التطبيق
+            للمستخدمين المعنيين فقط. وأنت مسؤول قانونياً عن المحتوى الذي تنشره.
+          </p>
+
+          <h3>4) الملكية الفكرية</h3>
+          <p>
+            اسم ANIVE وشعاره وتصميم التطبيق ملك لأصحاب التطبيق. أما أسماء الأعمال الفنية (الأنمي)
+            وصورها فهي ملك لأصحاب حقوقها، وتُعرض داخل التطبيق لغرض التعريف والبحث فقط.
+          </p>
+
+          <h3>5) إخلاء المسؤولية</h3>
+          <p>
+            يُقدَّم التطبيق «كما هو» دون أي ضمانات، بما في ذلك ضمان استمرارية الخدمة أو خلوّها من
+            الانقطاعات والأخطاء.
+          </p>
+
+          <h3>6) تعديل الشروط</h3>
+          <p>
+            قد نعدّل شروط الاستخدام من وقت لآخر، واستمرارك في استخدام التطبيق بعد أي تعديل
+            يعني موافقتك على الشروط المعدّلة.
+          </p>
+
+          <h3>7) التواصل</h3>
+          <p>
+            لأي استفسار حول هذه الشروط: البريد الإلكتروني
+            <a class="ltr" href="mailto:mjabalmosoy2002@gmail.com">mjabalmosoy2002@gmail.com</a>
+            — أو عبر تيليغرام
+            <a class="ltr" href="https://t.me/TheANI_App" target="_blank" rel="noopener">t.me/TheANI_App</a>
+          </p>
+        </div>
+      </section>
+
+      <footer>
+        <span>© 2026 ANIVE — عالم الأنمي</span>
+        <span class="links">
+          <a href="privacy.html" data-nav="privacy">سياسة الخصوصية</a>
+          <a href="terms.html" data-nav="terms">شروط الاستخدام</a>
+        </span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var TITLES = {
+          home: "ANIVE — عالم الأنمي",
+          privacy: "سياسة الخصوصية — ANIVE",
+          terms: "شروط الاستخدام — ANIVE"
+        };
+
+        // Determine the page from the file name in the URL path, so the same
+        // file works as index.html, privacy.html and terms.html on GitHub Pages.
+        function pageFromPath() {
+          var path = (location.pathname || "").toLowerCase();
+          var file = path.substring(path.lastIndexOf("/") + 1);
+          if (file.indexOf("privacy") !== -1) return "privacy";
+          if (file.indexOf("terms") !== -1) return "terms";
+          // Fallbacks for preview contexts where the path has no file name.
+          var hash = (location.hash || "").toLowerCase();
+          if (hash.indexOf("privacy") !== -1) return "privacy";
+          if (hash.indexOf("terms") !== -1) return "terms";
+          var query = (location.search || "").toLowerCase();
+          if (query.indexOf("privacy") !== -1) return "privacy";
+          if (query.indexOf("terms") !== -1) return "terms";
+          return "home";
+        }
+
+        function show(page, push) {
+          var sections = document.querySelectorAll("section.page");
+          for (var i = 0; i < sections.length; i++) {
+            sections[i].classList.toggle("visible", sections[i].id === "page-" + page);
+          }
+          var links = document.querySelectorAll("[data-nav]");
+          for (var j = 0; j < links.length; j++) {
+            links[j].classList.toggle("active", links[j].getAttribute("data-nav") === page);
+          }
+          document.title = TITLES[page] || TITLES.home;
+          if (push) {
+            try {
+              history.pushState({ page: page }, "", "#" + page);
+            } catch (e) { /* sandboxed preview: section switch alone is fine */ }
+          }
+          window.scrollTo(0, 0);
+        }
+
+        // Internal links keep their real file hrefs (privacy.html / terms.html /
+        // index.html) for the GitHub Pages export, but inside this single-file
+        // build we switch sections in place so navigation never 404s.
+        var navLinks = document.querySelectorAll("[data-nav]");
+        for (var k = 0; k < navLinks.length; k++) {
+          navLinks[k].addEventListener("click", function (ev) {
+            // Only intercept plain left-clicks on same-tab links.
+            if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+            var page = this.getAttribute("data-nav");
+            // If the browser is really serving separate files (GitHub Pages),
+            // the current file name differs from the target: let it navigate.
+            var current = pageFromPath();
+            var onStaticHost = /\.html?$/i.test(location.pathname) || location.pathname.endsWith("/");
+            if (!onStaticHost && current !== page) return;
+            if (current === page && !/\.html?$/i.test(location.pathname)) return;
+            // In the single-file artifact every link is same-file: switch in place.
+            if (!/privacy\.html|terms\.html|index\.html/i.test(location.pathname)) {
+              ev.preventDefault();
+              show(page, true);
+            }
+          });
+        }
+
+        window.addEventListener("popstate", function () { show(pageFromPath(), false); });
+        window.addEventListener("hashchange", function () { show(pageFromPath(), false); });
+
+        show(pageFromPath(), false);
+      })();
+    </script>
+  </body>
+</html>
