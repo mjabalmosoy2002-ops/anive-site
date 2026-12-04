@@ -9,8 +9,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
+  img { max-width:100%; }
   html { scroll-behavior:smooth; }
-  body { font-family:'Noto Kufi Arabic',sans-serif; color:#fff; background:#000; overflow-x:hidden; }
+  html, body { overflow-x:hidden; }
+  body { font-family:'Noto Kufi Arabic',sans-serif; color:#fff; background:#000; position:relative; }
   .bg { position:fixed; inset:0; z-index:-2; background:radial-gradient(900px 620px at 85% -5%, rgba(124,58,237,.26), transparent 55%), radial-gradient(800px 600px at 8% 108%, rgba(232,179,63,.10), transparent 55%), #000; }
   .grid { position:fixed; inset:0; z-index:-1; opacity:.05; background-image:linear-gradient(rgba(167,139,250,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,.6) 1px, transparent 1px); background-size:72px 72px; }
   .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
@@ -45,7 +47,7 @@
   .sec-t b { color:#F5C95C; }
   .sec-s { text-align:center; color:#B9AEE0; font-weight:600; font-size:15px; margin-top:8px; line-height:1.9; }
   /* ===== Coverflow carousel ===== */
-  .stage { --pw:min(238px,58vw); position:relative; margin-top:34px; height:calc(var(--pw) * 2.22); perspective:1400px; }
+  .stage { --pw:min(238px,58vw); position:relative; margin-top:34px; height:calc(var(--pw) * 2.22); perspective:1400px; overflow:hidden; touch-action:pan-y; }
   .cf { position:absolute; inset:0; transform-style:preserve-3d; }
   .slide { position:absolute; top:50%; left:50%; width:var(--pw); transition:transform .85s cubic-bezier(.22,.9,.28,1), opacity .85s ease; will-change:transform; cursor:pointer; }
   .slide .phone { border-radius:34px; padding:8px; background:linear-gradient(160deg,#26263a,#08080f); box-shadow:0 30px 70px rgba(0,0,0,.9), 0 0 0 1.5px rgba(167,139,250,.3); position:relative; }
@@ -225,7 +227,7 @@
 
 <footer>
   <div class="wrap">
-    <a href="privacy.html">سياسة الخصوصية</a> • <a href="terms.html">شروط الاستخدام</a> • <a href="https://t.me/ANIVE_APP" target="_blank" rel="noopener">تيليغرام</a>
+    <a href="https://t.me/ANIVE_APP" target="_blank" rel="noopener">تيليغرام</a>
     <br>للتواصل: <a href="mailto:mjabalmosoy2002@gmail.com">mjabalmosoy2002@gmail.com</a>
     <br>© ANIVE — عالم الأنمي. جميع الحقوق محفوظة.
   </div>
@@ -267,10 +269,11 @@
         if (o > n / 2) o -= n;
         if (o < -n / 2) o += n;
         var ao = Math.abs(o);
-        s.style.transform = 'translate(-50%,-50%) translateX(' + (o * 60) + '%) translateZ(' + (-ao * 200) + 'px) rotateY(' + (o * -34) + 'deg) scale(' + (1 - ao * 0.05) + ')';
-        s.style.opacity = ao > 2 ? 0 : (1 - ao * 0.28);
+        var mob = window.innerWidth < 640, step = mob ? 52 : 60, maxShow = mob ? 1 : 2;
+        s.style.transform = 'translate(-50%,-50%) translateX(' + (o * step) + '%) translateZ(' + (-ao * 200) + 'px) rotateY(' + (o * -34) + 'deg) scale(' + (1 - ao * 0.05) + ')';
+        s.style.opacity = ao > maxShow ? 0 : (1 - ao * 0.28);
         s.style.zIndex = 20 - ao;
-        s.style.pointerEvents = ao > 2 ? 'none' : 'auto';
+        s.style.pointerEvents = ao > maxShow ? 'none' : 'auto';
         s.classList.toggle('active', o === 0);
       });
       dots.forEach(function(d, i){ d.classList.toggle('on', i === cur); });
@@ -315,6 +318,7 @@
       if (e.key === 'ArrowRight') { prev(); restart(); }
     });
 
+    window.addEventListener('resize', render);
     render(); runProg(); start();
   })();
 </script>
