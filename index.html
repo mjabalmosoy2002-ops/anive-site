@@ -1,326 +1,159 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ANIVE — عالم الأنمي | حمّل التطبيق</title>
-<meta name="description" content="ANIVE — تطبيق أندرويد لمشاهدة الأنمي مترجماً إلى العربية: +11,000 أنمي، غرف مشاهدة جماعية، رفيق ذكي، وجدول حلقات أسبوعي.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23000'/%3E%3Cpath d='M50 20 L80 80 L65 80 L50 45 L35 80 L20 80 Z' fill='%23E8B33F'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANIVE — أنمي بالعربي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  img { max-width:100%; }
-  html { scroll-behavior:smooth; }
-  html, body { overflow-x:hidden; }
-  body { font-family:'Noto Kufi Arabic',sans-serif; color:#fff; background:#000; position:relative; }
-  .bg { position:fixed; inset:0; z-index:-2; background:radial-gradient(900px 620px at 85% -5%, rgba(124,58,237,.26), transparent 55%), radial-gradient(800px 600px at 8% 108%, rgba(232,179,63,.10), transparent 55%), #000; }
-  .grid { position:fixed; inset:0; z-index:-1; opacity:.05; background-image:linear-gradient(rgba(167,139,250,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,.6) 1px, transparent 1px); background-size:72px 72px; }
-  .wrap { max-width:1080px; margin:0 auto; padding:0 20px; }
-  .ic { width:20px; height:20px; flex:none; }
-  nav { position:sticky; top:0; z-index:50; backdrop-filter:blur(16px); background:rgba(0,0,0,.72); border-bottom:1px solid rgba(232,179,63,.18); }
-  .nav-in { display:flex; align-items:center; gap:14px; padding:10px 0; }
-  .logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
-  .logo .box { width:40px; height:40px; border-radius:12px; background:#0a0618; border:1.5px solid rgba(232,179,63,.55); display:flex; align-items:center; justify-content:center; color:#F5C95C; }
-  .logo .box .ic { width:22px; height:22px; }
-  .logo .nm { font-family:'Plus Jakarta Sans',sans-serif; font-size:21px; font-weight:800; direction:ltr; background:linear-gradient(180deg,#FFF3C4 25%,#E8B33F 65%,#B8860B); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .nav-links { margin-inline-start:auto; display:flex; gap:22px; align-items:center; }
-  .nav-links a { color:#EDE9FF; text-decoration:none; font-weight:700; font-size:14.5px; }
-  .nav-links a:hover { color:#F5C95C; }
-  .btn { display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:800; border-radius:999px; padding:11px 26px; font-size:15.5px; transition:transform .25s ease, box-shadow .25s ease; }
-  .btn .ic { width:18px; height:18px; }
-  .btn-gold { background:linear-gradient(90deg,#B8860B,#F5C95C,#B8860B); color:#1a1206; box-shadow:0 10px 30px rgba(232,179,63,.35); }
-  .btn-gold:hover { transform:translateY(-2px); box-shadow:0 14px 38px rgba(232,179,63,.5); }
-  .btn-ghost { border:1.5px solid rgba(167,139,250,.5); color:#EDE9FF; background:rgba(16,8,36,.5); }
-  .btn-ghost:hover { border-color:#F5C95C; color:#F5C95C; transform:translateY(-2px); }
-  .hero { padding:52px 0 6px; text-align:center; }
-  .hero .cr { color:#F5C95C; display:flex; justify-content:center; }
-  .hero .cr .ic { width:34px; height:34px; filter:drop-shadow(0 0 14px rgba(232,179,63,.7)); }
-  .hero h1 { font-family:'Plus Jakarta Sans',sans-serif; font-size:clamp(46px,9vw,84px); font-weight:800; direction:ltr; line-height:1.05; margin-top:6px; background:linear-gradient(180deg,#FFF3C4 20%,#E8B33F 60%,#B8860B); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 8px 26px rgba(232,179,63,.3)); }
-  .hero .tag { font-size:clamp(21px,4.4vw,30px); font-weight:800; margin-top:4px; }
-  .hero .tag b { color:#F5C95C; }
-  .hero .sub { margin:14px auto 0; max-width:640px; font-size:clamp(14.5px,2.8vw,16.5px); font-weight:600; color:#B9AEE0; line-height:1.95; }
-  .hero .cta { margin-top:24px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-  .hero .meta { margin-top:13px; font-size:13px; font-weight:700; color:#8d7fc4; }
-  .hero .meta b { color:#F5C95C; }
-  section { padding:56px 0 8px; }
-  .sec-t { text-align:center; font-size:clamp(24px,4.6vw,34px); font-weight:800; line-height:1.4; }
-  .sec-t b { color:#F5C95C; }
-  .sec-s { text-align:center; color:#B9AEE0; font-weight:600; font-size:15px; margin-top:8px; line-height:1.9; }
-  /* ===== Coverflow carousel ===== */
-  .stage { --pw:min(238px,58vw); position:relative; margin-top:34px; height:calc(var(--pw) * 2.22); perspective:1400px; overflow:hidden; touch-action:pan-y; }
-  .cf { position:absolute; inset:0; transform-style:preserve-3d; }
-  .slide { position:absolute; top:50%; left:50%; width:var(--pw); transition:transform .85s cubic-bezier(.22,.9,.28,1), opacity .85s ease; will-change:transform; cursor:pointer; }
-  .slide .phone { border-radius:34px; padding:8px; background:linear-gradient(160deg,#26263a,#08080f); box-shadow:0 30px 70px rgba(0,0,0,.9), 0 0 0 1.5px rgba(167,139,250,.3); position:relative; }
-  .slide.active .phone { box-shadow:0 34px 80px rgba(0,0,0,.92), 0 0 0 1.5px rgba(232,179,63,.65), 0 0 70px rgba(124,58,237,.45); }
-  .slide .phone img { display:block; width:100%; border-radius:27px; }
-  .slide .notch { position:absolute; top:15px; left:50%; transform:translateX(-50%); width:78px; height:16px; border-radius:9px; background:#08080f; z-index:2; }
-  .slide .glow { position:absolute; inset:auto -12% -26px -12%; height:60px; background:radial-gradient(50% 100% at 50% 0%, rgba(124,58,237,.5), transparent 70%); filter:blur(6px); opacity:0; transition:opacity .6s ease; }
-  .slide.active .glow { opacity:1; }
-  .arrow { position:absolute; top:50%; transform:translateY(-50%); z-index:30; width:42px; height:42px; border-radius:50%; border:1.5px solid rgba(167,139,250,.45); background:rgba(10,5,26,.72); backdrop-filter:blur(8px); color:#EDE9FF; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:border-color .25s ease, color .25s ease, transform .25s ease; }
-  .arrow:hover { border-color:#F5C95C; color:#F5C95C; transform:translateY(-50%) scale(1.07); }
-  .arrow .ic { width:20px; height:20px; }
-  .arrow.prev { inset-inline-start:2px; }
-  .arrow.next { inset-inline-end:2px; }
-  .cap { max-width:560px; margin:26px auto 0; text-align:center; transition:opacity .2s ease, transform .2s ease; }
-  .cap.swap { opacity:0; transform:translateY(8px); }
-  .cap .cap-ic { width:44px; height:44px; margin:0 auto 10px; border-radius:14px; background:rgba(20,12,44,.7); border:1.5px solid rgba(232,179,63,.5); color:#F5C95C; display:flex; align-items:center; justify-content:center; }
-  .cap .cap-ic .ic { width:22px; height:22px; }
-  .cap h3 { font-size:clamp(19px,3.6vw,24px); font-weight:800; line-height:1.5; }
-  .cap h3 b { color:#F5C95C; }
-  .cap p { margin-top:7px; color:#B9AEE0; font-weight:600; font-size:14.5px; line-height:1.9; }
-  .prog { width:150px; height:3px; margin:16px auto 0; border-radius:99px; background:rgba(167,139,250,.22); overflow:hidden; }
-  .prog i { display:block; height:100%; width:0; background:linear-gradient(90deg,#7C3AED,#F5C95C); border-radius:99px; }
-  .dots { margin-top:14px; display:flex; gap:7px; justify-content:center; }
-  .dots button { width:8px; height:8px; border-radius:99px; border:none; background:rgba(167,139,250,.35); cursor:pointer; transition:all .35s ease; padding:0; }
-  .dots button.on { width:26px; background:linear-gradient(90deg,#7C3AED,#F5C95C); }
-  .stats { margin:44px auto 0; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
-  .stat { display:inline-flex; align-items:center; gap:8px; background:rgba(16,8,36,.6); backdrop-filter:blur(12px); border:1.5px solid rgba(232,179,63,.35); border-radius:999px; padding:9px 20px; font-weight:800; font-size:14.5px; }
-  .stat .ic { width:16px; height:16px; color:#F5C95C; }
-  .stat b { color:#F5C95C; }
-  .feats { margin-top:36px; display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px; }
-  .feat { background:rgba(16,8,36,.6); backdrop-filter:blur(12px); border:1.5px solid rgba(124,58,237,.4); border-radius:22px; padding:22px 22px 18px; transition:transform .25s ease, border-color .25s ease; }
-  .feat:hover { transform:translateY(-4px); border-color:rgba(232,179,63,.6); }
-  .feat .fi { width:42px; height:42px; border-radius:13px; background:rgba(124,58,237,.16); border:1.5px solid rgba(167,139,250,.4); color:#C4B5FD; display:flex; align-items:center; justify-content:center; }
-  .feat .fi .ic { width:21px; height:21px; }
-  .feat h3 { margin-top:12px; font-size:17.5px; font-weight:800; }
-  .feat h3 b { color:#F5C95C; }
-  .feat p { margin-top:6px; color:#B9AEE0; font-weight:600; font-size:14px; line-height:1.85; }
-  .steps { margin-top:36px; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
-  .step { text-align:center; background:rgba(16,8,36,.6); border:1.5px solid rgba(232,179,63,.32); border-radius:22px; padding:24px 20px; }
-  .step .n { width:46px; height:46px; margin:0 auto; border-radius:50%; background:linear-gradient(160deg,#E8B33F,#B8860B); color:#1a1206; font-size:21px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 24px rgba(232,179,63,.4); }
-  .step h3 { margin-top:12px; font-size:17px; font-weight:800; }
-  .step p { margin-top:6px; color:#B9AEE0; font-weight:600; font-size:14px; line-height:1.85; }
-  .faq { margin-top:34px; display:flex; flex-direction:column; gap:10px; max-width:760px; margin-inline:auto; }
-  .qa { background:rgba(16,8,36,.6); border:1.5px solid rgba(124,58,237,.38); border-radius:18px; padding:17px 20px; }
-  .qa h3 { font-size:16px; font-weight:800; }
-  .qa h3 b { color:#F5C95C; }
-  .qa p { margin-top:5px; color:#B9AEE0; font-weight:600; font-size:14px; line-height:1.85; }
-  .qa a { color:#F5C95C; font-weight:800; text-decoration:none; }
-  .final { margin:56px auto 0; text-align:center; background:rgba(16,8,36,.6); backdrop-filter:blur(12px); border:1.5px solid rgba(232,179,63,.45); border-radius:28px; padding:36px 24px; }
-  .final h2 { font-size:clamp(23px,4.6vw,32px); font-weight:800; line-height:1.5; }
-  .final h2 b { color:#F5C95C; }
-  .final .cta { margin-top:20px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-  footer { margin-top:54px; border-top:1px solid rgba(232,179,63,.18); padding:26px 0 36px; text-align:center; color:#8d7fc4; font-weight:600; font-size:13.5px; line-height:2; }
-  footer a { color:#F5C95C; text-decoration:none; font-weight:800; }
-  .reveal { opacity:0; transform:translateY(26px); transition:opacity .75s ease, transform .75s ease; }
-  .reveal.on { opacity:1; transform:translateY(0); }
-  @media (max-width:760px) { .nav-links a:not(.btn) { display:none; } .arrow { width:36px; height:36px; } }
-  @media (prefers-reduced-motion: reduce) { .slide, .cap, .reveal { transition:none; } }
-</style>
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-1.6 9H4.6L3 8z"/><path d="M5 20h14"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
-    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
-    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
-    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
-    <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.2 2.9-5 6-5s5.4 1.8 6 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M17.5 15.3c2 .6 3.2 2.2 3.5 4.7"/></symbol>
-    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-3.8 4-6 8-6s7.2 2.2 8 6"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"/></symbol>
-    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6L3.3 9.4l6-.9L12 3z"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></symbol>
-    <symbol id="i-chev-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5L8 12l6.5 7"/></symbol>
-    <symbol id="i-chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5L16 12l-6.5 7"/></symbol>
-    <symbol id="i-lambda" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l8.5 18h-3.6L12 10.4 7.1 21H3.5L12 3z"/></symbol>
-  </defs>
-</svg>
-<div class="bg"></div><div class="grid"></div>
-<nav>
-  <div class="wrap nav-in">
-    <a class="logo" href="#">
-      <span class="box"><svg class="ic"><use href="#i-lambda"/></svg></span>
-      <span class="nm">ANIVE</span>
-    </a>
-    <div class="nav-links">
-      <a href="#showcase">جولة التطبيق</a>
-      <a href="#features">المميزات</a>
-      <a href="#install">طريقة التثبيت</a>
-      <a class="btn btn-gold" href="ANIVE-35.apk" download><svg class="ic"><use href="#i-download"/></svg>حمّل الآن</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero wrap">
-  <div class="cr"><svg class="ic"><use href="#i-crown"/></svg></div>
-  <h1>ANIVE</h1>
-  <div class="tag">عالم الأنمي... <b>بين يديك</b></div>
-  <p class="sub">تطبيق أندرويد لمشاهدة الأنمي مترجماً إلى العربية، يجمع بين المشاهدة والمجتمع في مكان واحد: مكتبة ضخمة، غرف مشاهدة جماعية، محادثات وكروبات، ورفيق ذكي يرشح لك ما يناسب ذوقك.</p>
-  <div class="cta">
-    <a class="btn btn-gold" href="ANIVE-35.apk" download><svg class="ic"><use href="#i-download"/></svg>حمّل التطبيق الآن</a>
-    <a class="btn btn-ghost" href="https://t.me/ANIVE_APP" target="_blank" rel="noopener"><svg class="ic"><use href="#i-send"/></svg>قناة تيليغرام</a>
-  </div>
-  <div class="meta">أحدث إصدار • <b>أندرويد</b> • حجم الملف <b>10 ميغابايت</b> تقريباً</div>
-</header>
-
-<section id="showcase" class="wrap">
-  <h2 class="sec-t reveal">جولة داخل <b>التطبيق</b></h2>
-  <p class="sec-s reveal">لقطات حقيقية من كل واجهات ANIVE — تقلّب تلقائياً، أو اسحب وتصفّح بنفسك.</p>
-  <div class="stage reveal" id="stage" dir="ltr">
-    <div class="cf" id="cf">
-      <div class="slide"><div class="phone"><div class="notch"></div><img src="shot-home.jpg" alt="الصفحة الرئيسية"></div><div class="glow"></div></div>
-      <div class="slide"><div class="phone"><div class="notch"></div><img src="shot-search.jpg" alt="البحث والاكتشاف"></div><div class="glow"></div></div>
-      <div class="slide"><div class="phone"><div class="notch"></div><img src="shot-schedule.jpg" alt="جدول الحلقات"></div><div class="glow"></div></div>
-      <div class="slide"><div class="phone"><div class="notch"></div><img src="shot-ai.jpg" alt="رفيق ANIVE الذكي"></div><div class="glow"></div></div>
-      <div class="slide"><div class="phone"><div class="notch"></div><img src="shot-room.jpg" alt="غرف المشاهدة الجماعية"></div><div class="glow"></div></div>
-      <div class="slide"><div class="phone"><div class="notch"></div><img src="shot-profile.jpg" alt="البروفايل والمستويات"></div><div class="glow"></div></div>
-    </div>
-    <button class="arrow prev" id="prevBtn" aria-label="السابق"><svg class="ic"><use href="#i-chev-l"/></svg></button>
-    <button class="arrow next" id="nextBtn" aria-label="التالي"><svg class="ic"><use href="#i-chev-r"/></svg></button>
-  </div>
-  <div class="cap" id="cap">
-    <div class="cap-ic"><svg class="ic"><use id="capUse" href="#i-home"/></svg></div>
-    <h3 id="capT">كل الأنمي <b>بمكان واحد</b></h3>
-    <p id="capD">ابحث عن أنميك المفضل وابدأ المشاهدة فوراً، مع استئناف من حيث توقفت ومفضلات محفوظة على حسابك.</p>
-    <div class="prog"><i id="progBar"></i></div>
-    <div class="dots" id="dots"></div>
-  </div>
-  <div class="stats reveal">
-    <div class="stat"><svg class="ic"><use href="#i-star"/></svg><b>+11,000</b> أنمي</div>
-    <div class="stat"><svg class="ic"><use href="#i-check"/></svg>ترجمة <b>عربية</b> فورية</div>
-    <div class="stat"><svg class="ic"><use href="#i-users"/></svg>غرف <b>مشاهدة جماعية</b></div>
-    <div class="stat"><svg class="ic"><use href="#i-sparkles"/></svg>مساعد <b>ذكي</b></div>
-  </div>
-</section>
-
-<section id="features" class="wrap">
-  <h2 class="sec-t reveal">أبرز <b>المميزات</b></h2>
-  <div class="feats">
-    <div class="feat reveal"><div class="fi"><svg class="ic"><use href="#i-play"/></svg></div><h3>مشاهدة <b>بترجمة عربية</b></h3><p>حلقات مترجمة إلى العربية بجودات متعددة حتى 1080p، مع استئناف المشاهدة من حيث توقفت.</p></div>
-    <div class="feat reveal"><div class="fi"><svg class="ic"><use href="#i-users"/></svg></div><h3>غرف <b>مشاهدة جماعية</b></h3><p>غرف متزامنة مع دردشة وتفاعلات مباشرة وتصويت على الحلقة التالية — شاهدوا سوياً كأنكم بمكان واحد.</p></div>
-    <div class="feat reveal"><div class="fi"><svg class="ic"><use href="#i-sparkles"/></svg></div><h3>رفيق <b>ذكي</b></h3><p>اسأل رفيق ANIVE عن أي أنمي ويرشح لك اقتراحات ذكية تناسب ذوقك داخل الدردشة.</p></div>
-    <div class="feat reveal"><div class="fi"><svg class="ic"><use href="#i-download"/></svg></div><h3>تنزيل <b>الحلقات</b></h3><p>نزّل حلقاتك بالجودة التي تريدها وشاهدها دون اتصال بالإنترنت في أي وقت.</p></div>
-    <div class="feat reveal"><div class="fi"><svg class="ic"><use href="#i-chat"/></svg></div><h3>محادثات <b>وكروبات</b></h3><p>محادثات خاصة وكروبات مع استفتاءات ورسائل صوتية وملصقات وتعليقات على الحلقات.</p></div>
-    <div class="feat reveal"><div class="fi"><svg class="ic"><use href="#i-crown"/></svg></div><h3>مستويات <b>وإطارات وVIP</b></h3><p>اجمع نقاط الخبرة من المشاهدة، ارتقِ بالمستويات، وزيّن بروفايلك بالإطارات والتأثيرات.</p></div>
-  </div>
-</section>
-
-<section id="install" class="wrap">
-  <h2 class="sec-t reveal">طريقة <b>التثبيت</b></h2>
-  <div class="steps">
-    <div class="step reveal"><div class="n">1</div><h3>حمّل الملف</h3><p>اضغط زر «حمّل التطبيق الآن» وانتظر اكتمال تنزيل ملف ANIVE.</p></div>
-    <div class="step reveal"><div class="n">2</div><h3>اسمح بالتثبيت</h3><p>افتح الملف، وإذا طلب الهاتف إذناً اختر «السماح بالتثبيت من هذا المصدر» ثم أكمل.</p></div>
-    <div class="step reveal"><div class="n">3</div><h3>سجّل وابدأ</h3><p>افتح التطبيق، سجّل بالبريد أو Google، وابدأ مشاهدة أنميك المفضل فوراً.</p></div>
-  </div>
-</section>
-
-<section class="wrap">
-  <h2 class="sec-t reveal">أسئلة <b>شائعة</b></h2>
-  <div class="faq">
-    <div class="qa reveal"><h3>هل التطبيق <b>مجاني؟</b></h3><p>نعم، المشاهدة والترجمة والدردشة الأساسية مجانية. توجد مزايا إضافية اختيارية عبر التوكنز وباقات VIP.</p></div>
-    <div class="qa reveal"><h3>هل يعمل على <b>كل أجهزة أندرويد؟</b></h3><p>يعمل على أجهزة أندرويد 7 فأحدث، وحجمه خفيف وسريع.</p></div>
-    <div class="qa reveal"><h3>كيف <b>أحدّث</b> التطبيق؟</h3><p>حمّل أحدث إصدار من هذه الصفحة وثبّته فوق القديم — بياناتك وحسابك تبقى كما هي.</p></div>
-    <div class="qa reveal"><h3>أين أطلب <b>الدعم أو التفعيل؟</b></h3><p>راسلنا على تيليغرام <a href="https://t.me/ANIVE_APP" target="_blank" rel="noopener">@ANIVE_APP</a> أو بالبريد الإلكتروني أسفل الصفحة.</p></div>
-  </div>
-  <div class="final reveal">
-    <h2>جاهز تبدأ؟<br><b>عالم الأنمي بانتظارك</b></h2>
-    <div class="cta">
-      <a class="btn btn-gold" href="ANIVE-35.apk" download><svg class="ic"><use href="#i-download"/></svg>حمّل التطبيق الآن</a>
-      <a class="btn btn-ghost" href="https://t.me/ANIVE_APP" target="_blank" rel="noopener"><svg class="ic"><use href="#i-send"/></svg>@ANIVE_APP</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <a href="https://t.me/ANIVE_APP" target="_blank" rel="noopener">تيليغرام</a>
-    <br>للتواصل: <a href="mailto:mjabalmosoy2002@gmail.com">mjabalmosoy2002@gmail.com</a>
-    <br>© ANIVE — عالم الأنمي. جميع الحقوق محفوظة.
-  </div>
-</footer>
-
+:root{--bg:#05050D;--card:#12121E;--primary:#7C3AED;--secondary:#A78BFA;--accent:#F43F5E;--muted:#B8B8C7;--border:#26263A;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}body{background:#000;color:#fff;font-family:Cairo,system-ui;margin:0;font-size:15px}
+.app{max-width:1180px;margin:auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:104px;overflow:hidden}
+.screen{animation:fade .24s var(--ease)}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hero{height:min(640px,82vh);position:relative;background-size:cover;background-position:center 22%;padding:22px;display:flex;flex-direction:column}
+.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,13,.55),transparent 30%,rgba(5,5,13,.25) 58%,var(--bg) 97%)}
+.hero>*{position:relative;z-index:1}.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;letter-spacing:3px;font-size:22px}.logo i{color:var(--secondary);font-style:normal}
+.ic{width:48px;height:48px;border-radius:50%;background:rgba(10,10,20,.5);backdrop-filter:blur(16px);border:1px solid #ffffff2a;display:grid;place-items:center;cursor:pointer;color:#fff}
+.ic svg{width:21px;height:21px}.sp{flex:1}
+.badge{display:inline-block;background:var(--accent);padding:5px 13px;border-radius:8px;font-weight:800;font-size:12.5px}
+.title{font-size:clamp(30px,5vw,46px);line-height:1.18;font-weight:900;margin:12px 0 9px;text-shadow:0 6px 30px #000}
+.meta{font-weight:700;color:#EDEDF5}.meta b{color:#FBBF24}
+.desc{color:#D8D8E4;line-height:1.95;max-width:560px;margin:11px 0 4px}
+.playrow{display:flex;gap:11px;align-items:center;margin-top:19px;max-width:520px}
+.btn{flex:1;background:#fff;color:#000;border:0;border-radius:16px;padding:16px;min-height:56px;font-family:Cairo;font-weight:900;font-size:17px;cursor:pointer}
+.plus{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);color:#fff;border:1px solid #ffffff40;font-size:26px;cursor:pointer;font-family:Cairo}
+.body{padding:6px 22px 22px}.sec{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:21px;margin:30px 0 15px}
+.sec small{color:var(--secondary);font-size:13.5px;cursor:pointer}
+.row{display:flex;gap:14px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+.poster{min-width:140px;cursor:pointer;transition:transform .2s var(--ease)}.poster:active{transform:scale(.96)}
+.poster img{width:140px;height:196px;object-fit:cover;border-radius:18px;display:block;border:1px solid #ffffff1c;background:var(--card)}
+.poster p{margin:9px 2px 0;font-weight:800;font-size:14px;line-height:1.45}.poster small{color:var(--muted)}
+.top10{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}.t10{display:flex;align-items:flex-end;min-width:176px;cursor:pointer}
+.num{font-size:100px;font-weight:900;line-height:.76;color:transparent;-webkit-text-stroke:3px var(--primary);margin-inline-start:-14px;z-index:1}
+.t10 img{width:122px;height:172px;object-fit:cover;border-radius:15px}
+.genres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px}
+.genre{height:84px;border-radius:19px;padding:15px;font-weight:900;font-size:18px;display:flex;align-items:flex-end;cursor:pointer;border:1px solid #ffffff1c}
+.nav{position:fixed;bottom:15px;right:50%;transform:translateX(50%);width:min(560px,calc(100% - 28px));background:rgba(14,14,30,.82);backdrop-filter:blur(22px) saturate(1.5);border:1px solid #ffffff22;border-radius:26px;display:flex;justify-content:space-around;padding:9px 4px;text-align:center;font-size:11.5px;color:var(--muted);z-index:9;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.nav div{cursor:pointer;padding:5px 7px;min-width:52px;min-height:48px}.nav b{color:#fff}.nav svg{width:21px;height:21px;display:block;margin:0 auto 3px}
+h1{font-size:29px;margin:14px 0 17px;font-weight:900}
+.search{background:var(--card);border:1px solid var(--border);border-radius:19px;padding:4px 17px;display:flex;justify-content:space-between;align-items:center;min-height:56px}
+.search input{background:none;border:0;outline:0;color:#fff;font-family:Cairo;font-size:16px;width:100%;padding:12px 0}
+.chips{display:flex;gap:8px;margin-top:15px;overflow-x:auto;scrollbar-width:none}
+.chip{padding:11px 18px;min-height:48px;display:flex;align-items:center;border-radius:999px;background:var(--card);color:#D8D8E4;font-weight:800;white-space:nowrap;cursor:pointer}
+.chip.on{background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}.grid .poster{min-width:0}.grid .poster img{width:100%;height:196px}
+.sched{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 0;min-height:48px;text-align:center;font-weight:800;color:var(--muted);cursor:pointer;font-size:13px}
+.day.on{background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff}
+.ep{display:flex;gap:13px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:11px;margin-top:11px;align-items:center;cursor:pointer;min-height:76px}
+.ep img{width:112px;height:64px;object-fit:cover;border-radius:12px;background:#000}.ep.on{border-color:var(--primary)}
+.list div{display:flex;justify-content:space-between;align-items:center;padding:17px 2px;min-height:56px;border-bottom:1px solid #1C1C2E;font-weight:800;cursor:pointer}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;z-index:20}.overlay.on{display:block}
+.sheet{position:absolute;bottom:0;right:0;left:0;max-width:780px;margin:auto;background:#0B0B18;border-radius:28px 28px 0 0;overflow:hidden;max-height:94vh;overflow-y:auto;animation:up .26s var(--ease)}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.sheet img.head{width:100%;height:300px;object-fit:cover;display:block;background:#000}
+.sheet .body{padding:22px}.close{position:absolute;top:14px;inset-inline-end:14px;width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);display:grid;place-items:center;cursor:pointer;z-index:2;color:#fff}
+.actions{display:flex;gap:10px;margin:17px 0;flex-wrap:wrap}.act{flex:1;min-width:110px;background:#17172A;border:1px solid var(--border);border-radius:15px;padding:14px 6px;min-height:52px;text-align:center;font-weight:800;cursor:pointer}
+.act.on{background:linear-gradient(135deg,#8B5CF6,#6D28D9)}
+.msg{background:var(--card);border:1px solid var(--border);border-radius:17px;padding:15px;margin-top:11px}.msg b{color:var(--secondary)}.msg p{margin:6px 0 0;color:#D8D8E4;line-height:1.85}
+.empty{text-align:center;padding:44px 20px;color:var(--muted)}.empty b{color:#fff;font-size:18px;display:block;margin-bottom:8px}
+.ghost{background:rgba(255,255,255,.09);color:#fff;border:1px solid #ffffff38;border-radius:16px;padding:14px 24px;min-height:52px;font-family:Cairo;font-weight:800;cursor:pointer}
+.skel{height:196px;border-radius:18px;background:linear-gradient(100deg,#14142B 40%,#1E1E3D 50%,#14142B 60%);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{from{background-position:180% 0}to{background-position:-20% 0}}
+video{width:100%;aspect-ratio:16/9;background:#000;display:block}
+</style></head><body><div class="app" id="app"></div>
+<div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
 <script>
-  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) e.target.classList.add('on'); }); }, { threshold: .12 });
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-
-  (function(){
-    var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
-    var n = slides.length;
-    var caps = [
-      { ic:'#i-home',     t:'كل الأنمي <b>بمكان واحد</b>',        d:'ابحث عن أنميك المفضل وابدأ المشاهدة فوراً، مع استئناف من حيث توقفت ومفضلات محفوظة على حسابك.' },
-      { ic:'#i-search',   t:'ابحث واكتشف <b>بسرعة</b>',           d:'بحث فوري بالاسم أو التصنيف أو الاستوديو، مع فلاتر للحالة والسنة والتقييم لتصل لأنميك بثوانٍ.' },
-      { ic:'#i-calendar', t:'جدول الحلقات <b>بتوقيت جهازك</b>',   d:'مواعيد الحلقات الجديدة أسبوعياً بتوقيتك المحلي، حتى لا تفوّتك أي حلقة من أنمياتك المفضلة.' },
-      { ic:'#i-sparkles', t:'رفيق <b>ANIVE الذكي</b>',            d:'مساعدك الشخصي داخل الدردشة — اسأله ويرشح لك أنميات تناسب ذوقك بالتسلسل الذي تريده.' },
-      { ic:'#i-users',    t:'شاهد مع أصدقائك <b>أينما كنت</b>',   d:'أنشئ رومك، ادعُ أصدقاءك، وشاهدوا الحلقة سوياً مع دردشة وتفاعلات مباشرة أثناء المشاهدة.' },
-      { ic:'#i-user',     t:'بروفايل <b>يتشكّل على هويتك</b>',    d:'ألوان التطبيق تُصبغ من صورتك، مع مستويات وإطارات وتأثيرات وشارات تميّزك بين الأصدقاء.' }
-    ];
-    var cap = document.getElementById('cap'), capT = document.getElementById('capT'),
-        capD = document.getElementById('capD'), capUse = document.getElementById('capUse'),
-        dotsBox = document.getElementById('dots'), prog = document.getElementById('progBar'),
-        stage = document.getElementById('stage');
-    var cur = 0, timer = null, paused = false, DELAY = 4200;
-    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    caps.forEach(function(_, i){
-      var b = document.createElement('button');
-      b.setAttribute('aria-label', 'شريحة ' + (i + 1));
-      b.addEventListener('click', function(){ go(i); restart(); });
-      dotsBox.appendChild(b);
-    });
-    var dots = Array.prototype.slice.call(dotsBox.children);
-
-    function render(){
-      slides.forEach(function(s, i){
-        var o = i - cur;
-        if (o > n / 2) o -= n;
-        if (o < -n / 2) o += n;
-        var ao = Math.abs(o);
-        var mob = window.innerWidth < 640, step = mob ? 52 : 60, maxShow = mob ? 1 : 2;
-        s.style.transform = 'translate(-50%,-50%) translateX(' + (o * step) + '%) translateZ(' + (-ao * 200) + 'px) rotateY(' + (o * -34) + 'deg) scale(' + (1 - ao * 0.05) + ')';
-        s.style.opacity = ao > maxShow ? 0 : (1 - ao * 0.28);
-        s.style.zIndex = 20 - ao;
-        s.style.pointerEvents = ao > maxShow ? 'none' : 'auto';
-        s.classList.toggle('active', o === 0);
-      });
-      dots.forEach(function(d, i){ d.classList.toggle('on', i === cur); });
-    }
-    function setCap(){
-      cap.classList.add('swap');
-      setTimeout(function(){
-        capUse.setAttribute('href', caps[cur].ic);
-        capT.innerHTML = caps[cur].t;
-        capD.textContent = caps[cur].d;
-        cap.classList.remove('swap');
-      }, 190);
-    }
-    function runProg(){
-      prog.style.transition = 'none'; prog.style.width = '0';
-      void prog.offsetWidth;
-      if (!paused && !reduced) { prog.style.transition = 'width ' + DELAY + 'ms linear'; prog.style.width = '100%'; }
-    }
-    function go(i){ cur = ((i % n) + n) % n; render(); setCap(); runProg(); }
-    function next(){ go(cur + 1); }
-    function prev(){ go(cur - 1); }
-    function start(){ if (reduced) return; stop(); timer = setInterval(function(){ if (!paused && !document.hidden) next(); }, DELAY); }
-    function stop(){ if (timer) clearInterval(timer); timer = null; }
-    function restart(){ start(); runProg(); }
-
-    document.getElementById('nextBtn').addEventListener('click', function(){ next(); restart(); });
-    document.getElementById('prevBtn').addEventListener('click', function(){ prev(); restart(); });
-    slides.forEach(function(s, i){ s.addEventListener('click', function(){ if (i !== cur) { go(i); restart(); } }); });
-
-    stage.addEventListener('pointerenter', function(){ paused = true; prog.style.transition = 'none'; });
-    stage.addEventListener('pointerleave', function(){ paused = false; runProg(); });
-    var sx = null;
-    stage.addEventListener('pointerdown', function(e){ sx = e.clientX; paused = true; });
-    stage.addEventListener('pointerup', function(e){
-      if (sx === null) return;
-      var dx = e.clientX - sx; sx = null; paused = false;
-      if (Math.abs(dx) > 42) { dx < 0 ? next() : prev(); restart(); } else { runProg(); }
-    });
-    stage.addEventListener('pointercancel', function(){ sx = null; paused = false; runProg(); });
-    document.addEventListener('keydown', function(e){
-      if (e.key === 'ArrowLeft') { next(); restart(); }
-      if (e.key === 'ArrowRight') { prev(); restart(); }
-    });
-
-    window.addEventListener('resize', render);
-    render(); runProg(); start();
-  })();
-</script>
-</body>
-</html>
+const API='https://graphql.anilist.co';
+let screen='home',cache={},fav=JSON.parse(localStorage.getItem('anive_fav')||'[]');
+const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICONS={home:svg('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/>'),search:svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'),schedule:svg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'),chat:svg('<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/>'),library:svg('<path d="M4 4v16M9 4v16M14 5l5 15"/>'),settings:svg('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>'),x:svg('<path d="M6 6l12 12M18 6 6 18"/>')};
+async function gql(q,v={}){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q,variables:v})});const j=await r.json();return j.data}
+const F='id title{romaji english} coverImage{extraLarge large} bannerImage averageScore seasonYear episodes status genres description(asHtml:false)';
+async function load(key,q,v){if(cache[key])return cache[key];const d=await gql(q,v);cache[key]=d;return d}
+const name=m=>m.title.english||m.title.romaji;
+const poster=m=>`<div class="poster" onclick="openDetail(${m.id})"><img loading="lazy" src="${m.coverImage.extraLarge||m.coverImage.large}"><p>${name(m)}</p><small>★ ${m.averageScore?(m.averageScore/10).toFixed(1):'—'} · ${m.seasonYear||''}</small></div>`;
+const skels=n=>`<div class="row">${Array(n).fill('<div class="poster"><div class="skel"></div></div>').join('')}</div>`;
+async function home(){
+ document.getElementById('main').innerHTML=`<div class="body"><div class="sec">جاري التحميل...</div>${skels(6)}</div>`;
+ const d=await load('home',`{trending:Page(perPage:12){media(sort:TRENDING_DESC,type:ANIME){${F}}} top:Page(perPage:10){media(sort:SCORE_DESC,type:ANIME){${F}}} season:Page(perPage:12){media(sort:POPULARITY_DESC,type:ANIME,season:WINTER,seasonYear:2026){${F}}}}`);
+ const h=d.trending.media[0];
+ document.getElementById('main').innerHTML=`
+ <div class="hero" style="background-image:url(${h.bannerImage||h.coverImage.extraLarge})">
+ <div class="top"><div class="logo">ANI<i>VE</i></div><div class="ic" onclick="go('search')">${ICONS.search}</div></div>
+ <div class="sp"></div><span class="badge">رقم 1 اليوم</span><p class="title">${name(h)}</p>
+ <div class="meta"><b>★ ${(h.averageScore/10).toFixed(1)}</b> · ${h.seasonYear} · ${h.genres.slice(0,2).join(' · ')} · ${h.episodes||'؟'} حلقة</div>
+ <div class="playrow"><button class="btn" onclick="openDetail(${h.id})">▶ شاهد الآن</button><button class="plus" onclick="toggleFav(${h.id},this)">+</button></div></div>
+ <div class="body">
+ <div class="sec">الرائج اليوم <small onclick="go('search')">عرض الكل</small></div><div class="row">${d.trending.media.map(poster).join('')}</div>
+ <div class="sec">أفضل 10</div><div class="top10">${d.top.media.slice(0,6).map((m,i)=>`<div class="t10" onclick="openDetail(${m.id})"><div class="num">${i+1}</div><img loading="lazy" src="${m.coverImage.extraLarge}"></div>`).join('')}</div>
+ <div class="sec">موسم الشتاء</div><div class="row">${d.season.media.map(poster).join('')}</div>
+ <div class="sec">تصفح حسب النوع</div><div class="genres">
+ ${[['أكشن','Action','#7C2D12,#EA580C'],['شونين','Shounen','#4C1D95,#8B5CF6'],['سينين','Seinen','#831843,#EC4899'],['خيال','Fantasy','#064E3B,#10B981'],['رومانسي','Romance','#9D174D,#F472B6'],['كوميدي','Comedy','#854D0E,#EAB308']].map(g=>`<div class="genre" style="background:linear-gradient(135deg,${g[2]})" onclick="genreSearch('${g[1]}')">${g[0]}</div>`).join('')}
+ </div></div>`}
+async function genreSearch(g){go('search');const d=await gql(`query($g:String){Page(perPage:24){media(genre:$g,sort:POPULARITY_DESC,type:ANIME){${F}}}}`,{g});
+ document.getElementById('results').innerHTML=`<div class="sec">نتائج النوع</div><div class="grid">${d.Page.media.map(poster).join('')}</div>`}
+let timer;
+function searchPage(){return `<div class="body" style="padding-top:20px"><h1>شنو تريد تشاهد؟</h1>
+<div class="search"><input placeholder="ابحث عن أنمي..." oninput="clearTimeout(timer);timer=setTimeout(()=>doSearch(this.value),450)"><b style="color:var(--secondary)">الفلاتر</b></div>
+<div class="chips">${['أكشن','شونين','سينين','خيال','رومانسي','كوميدي','رعب','رياضي'].map((g,i)=>`<div class="chip ${i===0?'on':''}" onclick="genreSearch('${['Action','Shounen','Seinen','Fantasy','Romance','Comedy','Horror','Sports'][i]}')">${g}</div>`).join('')}</div>
+<div id="results"><div class="sec">اقتراحات لك</div>${skels(6)}</div></div>`}
+async function doSearch(q){if(!q.trim())return;document.getElementById('results').innerHTML=skels(6);
+ const d=await gql(`query($q:String){Page(perPage:24){media(search:$q,sort:SEARCH_MATCH,type:ANIME){${F}}}}`,{q});
+ document.getElementById('results').innerHTML=d.Page.media.length?`<div class="sec">النتائج</div><div class="grid">${d.Page.media.map(poster).join('')}</div>`
+ :`<div class="empty"><b>ماكو نتائج مطابقة</b>جرّب اسماً آخر<br><br><button class="ghost" onclick="go('search')">رجوع</button></div>`}
+async function schedulePage(){const days=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+ document.getElementById('main').innerHTML=`<div class="body" style="padding-top:20px"><h1>جدول الحلقات</h1>
+ <div class="sched">${days.map((d,i)=>`<div class="day ${i===3?'on':''}">${d}</div>`).join('')}</div>
+ <div class="sec">حلقات قادمة</div>${skels(4)}</div>`;
+ const now=Math.floor(Date.now()/1000);
+ const d=await gql(`query($now:Int){Page(perPage:20){airingSchedules(airingAt_greater:$now,sort:TIME){airingAt episode media{${F}}}}`,{now});
+ document.getElementById('main').querySelector('.sec').insertAdjacentHTML('afterend',
+ d.Page.airingSchedules.map(s=>`<div class="ep" onclick="openDetail(${s.media.id})"><img src="${s.media.coverImage.large}"><div><b>${name(s.media)}</b><div class="meta">الحلقة ${s.episode} · ${new Date(s.airingAt*1000).toLocaleString('ar-IQ')}</div></div></div>`).join(''));
+ document.getElementById('main').querySelector('.row')?.remove()}
+function chatPage(){return `<div class="body" style="padding-top:20px"><h1>الدردشة</h1>
+${[['مجاب','شنو رأيكم بحلقة اليوم؟'],['زعتر','أقوى حلقة بالموسم، بدون نقاش'],['سارة','الترجمة العربية وصلت بسرعة هالمرة']].map(m=>`<div class="msg"><b>${m[0]}</b><p>${m[1]}</p></div>`).join('')}
+<div class="search" style="margin-top:18px"><input id="chatIn" placeholder="اكتب رسالتك..."><b style="color:var(--secondary);cursor:pointer" onclick="sendChat()">إرسال</b></div></div>`}
+function sendChat(){const v=document.getElementById('chatIn').value.trim();if(!v)return;
+ document.querySelector('.search').insertAdjacentHTML('beforebegin',`<div class="msg"><b>أنت</b><p>${v}</p></div>`);document.getElementById('chatIn').value=''}
+async function libraryPage(){if(!fav.length)return `<div class="body" style="padding-top:20px"><h1>مكتبتي</h1>
+ <div class="empty"><b>مكتبتك فارغة</b>اضغط + على أي عمل حتى ينحفظ هنا<br><br><button class="ghost" onclick="go('home')">تصفح الرئيسية</button></div></div>`;
+ const d=await gql(`query($ids:[Int]){Page(perPage:50){media(id_in:$ids,type:ANIME){${F}}}}`,{ids:fav});
+ return `<div class="body" style="padding-top:20px"><h1>مكتبتي</h1><div class="sec">المفضلة</div><div class="grid">${d.Page.media.map(poster).join('')}</div></div>`}
+function settingsPage(){return `<div class="body" style="padding-top:20px"><h1>الإعدادات</h1><div class="list">
+<div><span>الحساب والملف الشخصي</span><span>›</span></div><div><span>الترجمة واللغة</span><span>العربية ›</span></div>
+<div><span>جودة التشغيل والتنزيل</span><span>عالية ›</span></div><div><span>الإشعارات</span><span>مفعلة ›</span></div>
+<div><span>المظهر</span><span>أسود بنفسجي ›</span></div><div><span>حول ANIVE</span><span>›</span></div></div></div>`}
+async function openDetail(id){const d=await gql(`query($id:Int){Media(id:$id,type:ANIME){${F} nextAiringEpisode{episode airingAt} recommendations(perPage:8){nodes{mediaRecommendation{${F}}}}}}`,{id});
+ const m=d.Media,recs=m.recommendations.nodes.map(n=>n.mediaRecommendation).filter(Boolean);
+ document.getElementById('sheet').innerHTML=`<div class="close" onclick="closeDetail()">${ICONS.x}</div>
+ <img class="head" src="${m.bannerImage||m.coverImage.extraLarge}"><div class="body">
+ <p class="title" style="font-size:30px">${name(m)}</p>
+ <div class="meta"><b>★ ${m.averageScore?(m.averageScore/10).toFixed(1):'—'}</b> · ${m.seasonYear||''} · ${m.genres.join(' · ')} · ${m.episodes||'؟'} حلقة</div>
+ <p class="desc">${(m.description||'').replace(/<[^>]+>/g,'').slice(0,420)}</p>
+ <div class="actions"><div class="act on" onclick="watch(${m.id})">شاهد الآن</div><div class="act" onclick="toggleFav(${m.id},this)">${fav.includes(m.id)?'بالمفضلة':'المفضلة'}</div><div class="act">تنزيل</div><div class="act" onclick="navigator.share?navigator.share({title:'${name(m)}',url:location.href}):alert('انسخ الرابط من المتصفح')">مشاركة</div></div>
+ <div class="chips"><div class="chip on">الحلقات</div><div class="chip">التعليقات</div><div class="chip">المشابهة</div></div>
+ ${Array.from({length:Math.min(m.episodes||12,24)},(_,i)=>`<div class="ep ${i===0?'on':''}" onclick="watch(${m.id},${i+1})"><img src="${m.coverImage.large}"><div><b>الحلقة ${i+1}</b><div class="meta">${i===0?'يعرض الآن · ':''}24 دقيقة</div></div></div>`).join('')}
+ <div class="sec">أعمال مشابهة</div><div class="row">${recs.map(poster).join('')}</div>
+ </div>`;document.getElementById('overlay').classList.add('on');document.getElementById('sheet').scrollTop=0}
+function watch(id,ep=1){document.getElementById('sheet').innerHTML=`<div class="close" onclick="closeDetail()">${ICONS.x}</div>
+ <video controls autoplay poster=""><source src="" type="video/mp4"></video><div class="body">
+ <p class="title" style="font-size:26px">الحلقة ${ep}</p>
+ <p class="desc">المشغّل جاهز. ربط مصدر التشغيل والترجمة العربية يتم من إعدادات الموقع بمصدرك الخاص.</p>
+ <div class="actions"><div class="act on" onclick="openDetail(${id})">رجوع للحلقات</div></div></div>`}
+function toggleFav(id,el){fav=fav.includes(id)?fav.filter(x=>x!==id):[...fav,id];
+ localStorage.setItem('anive_fav',JSON.stringify(fav));if(el)el.textContent=fav.includes(id)?'بالمفضلة':'+'}
+function closeDetail(){document.getElementById('overlay').classList.remove('on')}
+document.getElementById('overlay').onclick=e=>{if(e.target.id==='overlay')closeDetail()};
+const NAV=[['home','الرئيسية'],['search','البحث'],['schedule','الجدول'],['chat','الدردشة'],['library','المكتبة'],['settings','الإعدادات']];
+async function render(){document.getElementById('app').innerHTML=`<div class="screen" id="main"></div>
+ <div class="nav">${NAV.map(([k,t])=>`<div onclick="go('${k}')">${screen===k?`<b>${ICONS[k]}${t}</b>`:`${ICONS[k]}${t}`}</div>`).join('')}</div>`;
+ window.scrollTo(0,0);
+ if(screen==='home')home();
+ else if(screen==='search'){document.getElementById('main').innerHTML=searchPage();
+   const d=await load('home',`{trending:Page(perPage:12){media(sort:TRENDING_DESC,type:ANIME){${F}}}}`);
+   const r=document.getElementById('results');if(r)r.innerHTML=`<div class="sec">اقتراحات لك</div><div class="grid">${d.trending.media.map(poster).join('')}</div>`}
+ else if(screen==='schedule')schedulePage();
+ else if(screen==='chat')document.getElementById('main').innerHTML=chatPage();
+ else if(screen==='library')document.getElementById('main').innerHTML=await libraryPage();
+ else document.getElementById('main').innerHTML=settingsPage()}
+function go(s){screen=s;render()}
+render();
+</script></body></html>
