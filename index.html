@@ -82,10 +82,10 @@ async function home(){
  <div class="meta"><b>★ ${(h.averageScore/10).toFixed(1)}</b> · ${h.seasonYear} · ${h.genres.slice(0,2).join(' · ')} · ${h.episodes||'؟'} حلقة</div>
  <div class="playrow"><button class="btn" onclick="openDetail(${h.id})">▶ شاهد الآن</button><button class="plus" onclick="toggleFav(${h.id},this)">+</button></div></div>
  <div class="body">
- <div class="sec">الرائج اليوم <small onclick="go('search')">عرض الكل</small></div><div class="row">${d.trending.media.map(poster).join('')}</div>
- <div class="sec">أفضل 10</div><div class="top10">${d.top.media.slice(0,6).map((m,i)=>`<div class="t10" onclick="openDetail(${m.id})"><div class="num">${i+1}</div><img loading="lazy" src="${m.coverImage.extraLarge}"></div>`).join('')}</div>
- <div class="sec">موسم الشتاء</div><div class="row">${d.season.media.map(poster).join('')}</div>
- <div class="sec">تصفح حسب النوع</div><div class="genres">
+ <div class="sec">الأكثر رواجاً هذا الأسبوع <small onclick="go('search')">عرض الكل</small></div><div class="row">${d.trending.media.map(poster).join('')}</div>
+ <div class="sec">مختارات مميزة</div><div class="top10">${d.top.media.slice(0,6).map((m,i)=>`<div class="t10" onclick="openDetail(${m.id})"><div class="num">${i+1}</div><img loading="lazy" src="${m.coverImage.extraLarge}"></div>`).join('')}</div>
+ <div class="sec">أحدث الحلقات</div><div class="row">${d.season.media.map(poster).join('')}</div>
+ <div class="sec">توصيات لك</div><div class="row" id="recRow"></div><div class="sec">قادم قريباً</div><div class="row" id="soonRow"></div><div class="sec">تصفح حسب النوع</div><div class="genres">
  ${[['أكشن','Action','#7C2D12,#EA580C'],['شونين','Shounen','#4C1D95,#8B5CF6'],['سينين','Seinen','#831843,#EC4899'],['خيال','Fantasy','#064E3B,#10B981'],['رومانسي','Romance','#9D174D,#F472B6'],['كوميدي','Comedy','#854D0E,#EAB308']].map(g=>`<div class="genre" style="background:linear-gradient(135deg,${g[2]})" onclick="genreSearch('${g[1]}')">${g[0]}</div>`).join('')}
  </div></div>`}
 async function genreSearch(g){go('search');const d=await gql(`query($g:String){Page(perPage:24){media(genre:$g,sort:POPULARITY_DESC,type:ANIME){${F}}}}`,{g});
